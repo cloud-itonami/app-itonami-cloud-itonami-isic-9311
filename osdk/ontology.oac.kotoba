@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sportsfacilityoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9311")
+  (:iri-base "https://itonami.cloud/ns/sports-facility-operations#")
+
+  (class :sports-facility-operations/FacilityIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/operatorName :sports-facility-operations/facilityName :sports-facility-operations/submissionTimestamp :sports-facility-operations/isicCode :sports-facility-operations/active])
+    (:invariant "The governor must enforce minInspectionScore and maxFindingsThreshold before any authorization is issued.")
+    (:meaning "governor"))
+
+  (class :sports-facility-operations/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/jurisdictionCode :sports-facility-operations/complianceScore :sports-facility-operations/assessmentDate :sports-facility-operations/requiresPermit])
+    (:invariant "Every FacilityIntake must carry a valid ISIC Rev.5 code and a non-empty operatorName before proceeding to assessment.")
+    (:meaning "validator"))
+
+  (class :sports-facility-operations/InspectionScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/screeningType :sports-facility-operations/screeningDate :sports-facility-operations/findingsCount :sports-facility-operations/passed])
+    (:invariant "InspectionScreening records must be linked to a JurisdictionAssessment; orphan screenings are rejected.")
+    (:meaning "orchestrator"))
+
+  (class :sports-facility-operations/FacilityUseAuthorization
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/authorizationLevel :sports-facility-operations/issuedDate :sports-facility-operations/expiryDate :sports-facility-operations/governorApproved])
+    (:invariant "FacilityUseAuthorization cannot be issued unless governorApproved is true and all linked screenings have passed.")
+    (:meaning "gate"))
+
+  (class :sports-facility-operations/SafetyGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/policyVersion :sports-facility-operations/minInspectionScore :sports-facility-operations/maxFindingsThreshold :sports-facility-operations/enforced])
+    (:invariant "AuditLedgerEntry entries are immutable once written; no update action may modify an existing entry.")
+    (:meaning "sealer"))
+
+  (class :sports-facility-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-operations/DomainGovernedArtifact])
+    (:primary-key :sports-facility-operations/entityId)
+    (:required [:sports-facility-operations/entityId :sports-facility-operations/eventType :sports-facility-operations/eventTimestamp :sports-facility-operations/actorId :sports-facility-operations/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit trail entry recording governance decisions and operational events for transparency."))
+
+  (relation :sports-facility-operations/facilityIntakeHasAssessment
+    (:from :sports-facility-operations/FacilityIntake)
+    (:to :sports-facility-operations/JurisdictionAssessment)
+    (:foreign-key :sports-facility-operations/entityId))
+
+  (relation :sports-facility-operations/assessmentTriggersScreening
+    (:from :sports-facility-operations/JurisdictionAssessment)
+    (:to :sports-facility-operations/InspectionScreening)
+    (:foreign-key :sports-facility-operations/entityId))
+
+  (relation :sports-facility-operations/screeningFeedsAuthorization
+    (:from :sports-facility-operations/InspectionScreening)
+    (:to :sports-facility-operations/FacilityUseAuthorization)
+    (:foreign-key :sports-facility-operations/entityId))
+
+  (relation :sports-facility-operations/governorPolicyGovernsAuthorization
+    (:from :sports-facility-operations/SafetyGovernorPolicy)
+    (:to :sports-facility-operations/FacilityUseAuthorization)
+    (:foreign-key :sports-facility-operations/entityId))
+
+  (relation :sports-facility-operations/auditEntryRecordsEvent
+    (:from :sports-facility-operations/AuditLedgerEntry)
+    (:to :sports-facility-operations/FacilityUseAuthorization)
+    (:foreign-key :sports-facility-operations/entityId))
+
+  (action :sports-facility-operations/submit-facility-intake
+    (:target :sports-facility-operations/FacilityIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new facility intake record for a licensed venue operator under ISIC 9311."))
+
+  (action :sports-facility-operations/run-jurisdiction-assessment
+    (:target :sports-facility-operations/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a regulatory jurisdiction assessment against a facility intake record."))
+
+  (action :sports-facility-operations/conduct-inspection-screening
+    (:target :sports-facility-operations/InspectionScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a post-hold safety and operational inspection screening for a facility."))
+
+  (action :sports-facility-operations/issue-use-authorization
+    (:target :sports-facility-operations/FacilityUseAuthorization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a facility-use authorization after all prerequisite screenings and assessments pass."))
+
+  (action :sports-facility-operations/revoke-use-authorization
+    (:target :sports-facility-operations/FacilityUseAuthorization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active facility-use authorization when safety thresholds are breached."))
+
+  (action :sports-facility-operations/append-audit-entry
+    (:target :sports-facility-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit trail entry recording a governance or operational event."))
+
+)
