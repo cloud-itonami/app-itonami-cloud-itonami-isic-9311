@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-931-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9311",
+  "ontologySha256": "00e2f96bcb89229138199a659aa0c858e2273fee434bffd15bd33942b3e0afeb",
+  "ontologyMetadataSha256": "64b5830a70b26ce7dc975bbbd5a71da98254c0fe31ddbc205cf94c60ce5fa1c7",
+  "sdkTreeSha256": "ed71f828b8c1ec811c520df2d85725a63f22075f7060f6d6c0c5a72a4dcfc80c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2775671bcd0f735a758ed2dea1bd5fb4502d1662b9c5e1ed5885ced99a2c90ce"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "34a5d5b9c73b158a9ba9010ea6216132694b43b5404db08e845a8b271ee251db"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ca90fb09c9b330a0fa19b2d2125acdbed38c27eb91d7b15a5d02ee98ff950a41"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "77c8ea25bb627b5a800c5a19ec4c7a994cf7ffa29d3219fc7bafce0f45876d77"
+    },
+    {
+      "path": "sdk/ontology/actions/conductInspectionScreening.ts",
+      "sha256": "a80817153e0476a14fe56ef0bd9d9d2bbb5d16ae208c9e2141749f59f4359540"
+    },
+    {
+      "path": "sdk/ontology/actions/issueUseAuthorization.ts",
+      "sha256": "6dd79ba1fd1bf916e988d35d3c44ff4dbea02a0fcfeb3e8f5b13802946ff4ce2"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeUseAuthorization.ts",
+      "sha256": "aabaa6149b8b4c6962ea8c1165670c3330c1d104e297c57fac3e964018fe11a9"
+    },
+    {
+      "path": "sdk/ontology/actions/runJurisdictionAssessment.ts",
+      "sha256": "b2d9de6c89cdd632a8a58110a90531bc431561e72685b098f96e8cb8d2645b01"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFacilityIntake.ts",
+      "sha256": "a1bd95f96b6bdb23aa0d8e889ceed66929340aa4150d50ec4f2ba2b24a7746c7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b336606cee4fef87844e6cff9b6d83cdff96d276f2ab731780b633d5caaa9223"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e2633b4a2fa570f267d634e8f168f92a5313b88c0062c3d91412e850f4b4338c"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "83ff04c97e3ac4fb16ab2f4ff349dd72f7f886750a93f250a1136246e0477cd9"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityIntake.ts",
+      "sha256": "4e1432c5a028a65a95977ffe43078ad22309d10587fa5689a2312177c22de76c"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityUseAuthorization.ts",
+      "sha256": "77061adeef3ad3b5a758443b4f82df7f06e3fa211063a50c906f717d5c5df8e5"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionScreening.ts",
+      "sha256": "b2e3cbff4479c8ce3575355a4c5d8742d1c949b6dc3f96f5143e42ea8fe76b35"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "b0d6720592c0acb48cb44b656eb3f0af23d50a0ee2e1965641251e2b5307cc04"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGovernorPolicy.ts",
+      "sha256": "45e2489531c21bb46e46cde7ee27fcc63343e4ad7eafa5007187e5dbf6aeed55"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
